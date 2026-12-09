@@ -30,6 +30,12 @@ jobs:
           - label: net10.0 + TieredPGO=0
             framework: net10.0
             tiered_pgo: "0"
+          - label: net11.0
+            framework: net11.0
+            tiered_pgo: "1"
+          - label: net11.0 + TieredPGO=0
+            framework: net11.0
+            tiered_pgo: "0"
     steps:
       - uses: actions/checkout@v4
 
@@ -38,6 +44,7 @@ jobs:
           dotnet-version: |
             9.0.x
             10.0.x
+            11.0.101
 
       - name: Build
         run: dotnet build LinqStubPgo.csproj -c Release --framework ${{ matrix.framework }}
